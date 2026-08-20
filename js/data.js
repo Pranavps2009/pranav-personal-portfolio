@@ -31,6 +31,16 @@ const PORTFOLIO_DATA = {
     linkedin: "#"
   },
 
+  // Google Form Integration Configuration
+  googleForm: {
+    actionUrl: "https://docs.google.com/forms/u/0/d/e/1FAIpQLScYGBxHxPGuV8A0Jjm8I2mqFQxaj526qxlJTesFaxxLlEyCiQ/formResponse",
+    entries: {
+      name: "entry.523974708",
+      email: "entry.2106702789",
+      message: "entry.141726077"
+    }
+  },
+
   // Hero Section Dynamic Typing Titles
   heroTitles: [
     "Junior Web Developer",

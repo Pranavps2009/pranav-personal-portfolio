@@ -476,36 +476,139 @@ function initGithubActivityGrid() {
 }
 
 /* ====================================================================
-   7. CONTACT FORM SUBMISSION & VALIDATION
+   7. CONTACT FORM SUBMISSION & VALIDATION (GOOGLE FORMS INTEGRATION)
    ==================================================================== */
 function initContactForm() {
   const form = document.getElementById('contact-form');
   if (!form) return;
 
-  form.addEventListener('submit', (e) => {
+  initConfirmationModal();
+
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     const nameInput = document.getElementById('contact-name');
     const emailInput = document.getElementById('contact-email');
     const messageInput = document.getElementById('contact-message');
 
-    if (!nameInput.value.trim() || !emailInput.value.trim() || !messageInput.value.trim()) {
+    const nameValue = nameInput ? nameInput.value.trim() : '';
+    const emailValue = emailInput ? emailInput.value.trim() : '';
+    const messageValue = messageInput ? messageInput.value.trim() : '';
+
+    if (!nameValue || !emailValue || !messageValue) {
       showToast('Please fill out all fields before submitting!', 'warning');
       return;
     }
 
-    const submitBtn = form.querySelector('button[type="submit"]');
-    const originalText = submitBtn.innerHTML;
-    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
-    submitBtn.disabled = true;
+    // Basic email format check
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(emailValue)) {
+      showToast('Please enter a valid email address!', 'warning');
+      if (emailInput) emailInput.focus();
+      return;
+    }
 
-    setTimeout(() => {
-      submitBtn.innerHTML = originalText;
-      submitBtn.disabled = false;
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalText = submitBtn ? submitBtn.innerHTML : 'Send Message';
+    if (submitBtn) {
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+      submitBtn.disabled = true;
+    }
+
+    // Google Form Configuration
+    const formConfig = (typeof PORTFOLIO_DATA !== 'undefined' && PORTFOLIO_DATA.googleForm)
+      ? PORTFOLIO_DATA.googleForm
+      : {
+          actionUrl: 'https://docs.google.com/forms/u/0/d/e/1FAIpQLScYGBxHxPGuV8A0Jjm8I2mqFQxaj526qxlJTesFaxxLlEyCiQ/formResponse',
+          entries: {
+            name: 'entry.523974708',
+            email: 'entry.2106702789',
+            message: 'entry.141726077'
+          }
+        };
+
+    const formData = new FormData();
+    formData.append(formConfig.entries.name, nameValue);
+    formData.append(formConfig.entries.email, emailValue);
+    formData.append(formConfig.entries.message, messageValue);
+
+    try {
+      await fetch(formConfig.actionUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: formData
+      });
+
+      if (submitBtn) {
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+      }
       form.reset();
-      showToast(`Thank you, ${nameInput.value.trim()}! Your message has been sent successfully.`, 'success');
-    }, 900);
+      
+      // Trigger confirmation popup and toast notification
+      showConfirmationModal(nameValue, emailValue);
+      showToast(`Thank you, ${nameValue}! Your message has been sent successfully.`, 'success');
+    } catch (error) {
+      console.error('Submission error:', error);
+      if (submitBtn) {
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+      }
+      showToast('There was an issue sending your message. Please try again or email directly!', 'warning');
+    }
   });
+}
+
+/* ====================================================================
+   7.1 CONFIRMATION MODAL LOGIC
+   ==================================================================== */
+function initConfirmationModal() {
+  const modal = document.getElementById('confirmation-modal');
+  const closeBtn = document.getElementById('modal-close-btn');
+  const okBtn = document.getElementById('modal-ok-btn');
+  if (!modal) return;
+
+  function closeModal() {
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', closeModal);
+  }
+
+  if (okBtn) {
+    okBtn.addEventListener('click', closeModal);
+  }
+
+  // Close when clicking backdrop outside modal-card
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      closeModal();
+    }
+  });
+
+  // Close on Escape key press
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('active')) {
+      closeModal();
+    }
+  });
+}
+
+function showConfirmationModal(name, email) {
+  const modal = document.getElementById('confirmation-modal');
+  const nameEl = document.getElementById('modal-user-name');
+  const emailEl = document.getElementById('modal-user-email');
+  if (!modal) return;
+
+  if (nameEl) nameEl.textContent = name || 'there';
+  if (emailEl) emailEl.textContent = email || 'Your Email';
+
+  modal.classList.add('active');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
 }
 
 /* ====================================================================

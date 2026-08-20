@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+  
+  <!-- Primary Meta Tags -->
+  <title>Pranav | Junior Web Developer & Future Full-Stack Developer</title>
+  <meta name="title" content="Pranav | Junior Web Developer & Future Full-Stack Developer" />
+  <meta name="description" content="Portfolio of Pranav, a 16-year-old Plus One student and junior web developer passionate about programming, web development, and working toward becoming a Full-Stack Developer." />
+  <meta name="keywords" content="Pranav, Junior Web Developer, Full-Stack Developer, Portfolio, Student Developer, Python, JavaScript, HTML, CSS, C, C++, Java" />
+  <meta name="author" content="Pranav" />
+  <meta name="theme-color" content="#090d16" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress-bar" id="scroll-progress"></div>
+
+  <!-- Ambient Glow & Background Particle Canvas -->
+  <div class="bg-ambient-glow"></div>
+  <div class="glow-orb glow-orb-1"></div>
+  <div class="glow-orb glow-orb-2"></div>
+  <div class="glow-orb glow-orb-3"></div>
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- ====================================================================
+       STICKY NAVIGATION BAR
+       ==================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="nav-logo" aria-label="Pranav Portfolio Home">
+        <span class="logo-bracket">&lt;</span>
+        <span class="logo-name">Pranav</span>
+        <span class="logo-bracket">/&gt;</span>
+        <span class="logo-dot"></span>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="nav-menu" aria-label="Main Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#what-i-do" class="nav-link">What I Do</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#journey" class="nav-link">Journey</a>
+        <a href="#github" class="nav-link">GitHub</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Action & Status -->
+      <div class="nav-actions">
+        <div class="nav-status-badge">
+          <span class="status-dot"></span>
+          <span>Learning & Building</span>
+        </div>
+        
+        <!-- Mobile Hamburger Button -->
+        <button class="hamburger-btn" id="hamburger-btn" aria-label="Toggle Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <aside class="mobile-nav-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
+    <a href="#home" class="mobile-nav-link">Home <i class="fas fa-arrow-right"></i></a>
+    <a href="#about" class="mobile-nav-link">About <i class="fas fa-arrow-right"></i></a>
+    <a href="#what-i-do" class="mobile-nav-link">What I Do <i class="fas fa-arrow-right"></i></a>
+    <a href="#skills" class="mobile-nav-link">Skills <i class="fas fa-arrow-right"></i></a>
+    <a href="#projects" class="mobile-nav-link">Projects <i class="fas fa-arrow-right"></i></a>
+    <a href="#journey" class="mobile-nav-link">Journey <i class="fas fa-arrow-right"></i></a>
+    <a href="#github" class="mobile-nav-link">GitHub <i class="fas fa-arrow-right"></i></a>
+    <a href="#contact" class="mobile-nav-link">Contact <i class="fas fa-arrow-right"></i></a>
+    
+    <div style="margin-top: auto; padding-top: 1.5rem; border-top: 1px solid var(--border-glass);">
+      <p style="font-size: 0.82rem; color: var(--text-muted);">Phone: <strong>6235789624</strong></p>
+      <p style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;">Email: <strong>pranavps62357@gmail.com</strong></p>
+      <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">Plus One Student Developer</p>
+    </div>
+  </aside>
+
+  <main>
+    <!-- ====================================================================
+         HERO SECTION
+         ==================================================================== -->
+    <section class="hero-section" id="home">
+      <div class="container">
+        <div class="hero-grid">
+          
+          <!-- Left: Hero Text Content -->
+          <div class="hero-content reveal-left">
+            <div class="hero-badge">
+              <span class="sparkle-icon">✨</span>
+              <span>16 y/o • Plus One Student & Junior Developer</span>
+            </div>
+
+            <h1 class="hero-greeting">
+              Hi, I'm <span class="gradient-text">Pranav</span> <span class="wave-emoji">👋</span>
+            </h1>
+
+            <div class="hero-typing-wrapper">
+              <span>Passionate</span>
+              <span class="hero-typing-text" id="typing-text">Junior Web Developer</span>
+            </div>
+
+            <p class="hero-bio">
+              I'm a Plus One student and junior web developer passionate about programming, web development, and building creative digital projects. I am constantly learning, experimenting with technologies, and working toward becoming a professional <strong>Full-Stack Web Developer</strong>.
+            </p>
+
+            <div class="hero-buttons">
+              <a href="#projects" class="btn btn-primary">
+                <i class="fas fa-code-branch"></i> View My Projects
+              </a>
+              <a href="https://github.com/Pranavps2009" class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-github"></i> GitHub
+              </a>
+              <a href="#contact" class="btn btn-outline">
+                <i class="fas fa-paper-plane"></i> Contact Me
+              </a>
+            </div>
+
+            <div class="hero-highlights">
+              <div class="highlight-item">
+                <span class="highlight-number gradient-text-cyan">16</span>
+                <span class="highlight-label">Years Old</span>
+              </div>
+              <div class="highlight-item">
+                <span class="highlight-number gradient-text-cyan">+1</span>
+                <span class="highlight-label">Higher Secondary</span>
+              </div>
+              <div class="highlight-item">
+                <span class="highlight-number gradient-text-cyan">10+</span>
+                <span class="highlight-label">Tech & Tools</span>
+              </div>
+              <div class="highlight-item">
+                <span class="highlight-number gradient-text-cyan">100%</span>
+                <span class="highlight-label">Dedicated</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Futuristic Developer Profile Showcase -->
+          <div class="hero-visual reveal-right">
+            <div class="floating-tech-pill pill-1">
+              <i class="fab fa-python"></i> Python & Logic
+            </div>
+            <div class="floating-tech-pill pill-2">
+              <i class="fas fa-rocket"></i> Full-Stack Path
+            </div>
+
+            <div class="profile-hero-card">
+              <div class="avatar-orbit-container">
+                <div class="avatar-orbit-ring glow-spin-ring"></div>
+                <div class="avatar-core">P</div>
+              </div>
+
+              <div>
+                <h3 class="profile-card-name">Pranav</h3>
+                <p class="profile-card-role">Junior Web Developer</p>
+              </div>
+
+              <div class="profile-card-badge">
+                <span class="status-dot"></span>
+                <span>Plus One Student & Active Learner</span>
+              </div>
+
+              <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.5;">
+                Building modern web projects & mastering algorithms with Python, C/C++, Java & JavaScript.
+              </p>
+
+              <div class="profile-social-row">
+                <a href="https://github.com/Pranavps2009" target="_blank" rel="noopener noreferrer" class="profile-social-btn">
+                  <i class="fab fa-github"></i> GitHub
+                </a>
+                <a href="https://www.instagram.com/_pranavuu__/" target="_blank" rel="noopener noreferrer" class="profile-social-btn">
+                  <i class="fab fa-instagram"></i> Instagram
+                </a>
+                <a href="mailto:pranavps62357@gmail.com" class="profile-social-btn">
+                  <i class="fas fa-envelope"></i> Email
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ABOUT ME SECTION
+         ==================================================================== -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-tag">About Me</span>
+          <h2 class="section-title">Driven by Curiosity, Shaped by Code</h2>
+          <p class="section-subtitle">A quick glimpse into who I am, what drives my interest in technology, and where I am headed.</p>
+        </div>
+
+        <div class="about-grid">
+          <!-- Text Card -->
+          <div class="glass-card about-text-card reveal-left">
+            <h3 class="about-lead">
+              Hi, I'm <span class="gradient-text">Pranav</span> — a 16-year-old student passionate about creating things with code.
+            </h3>
+            <p class="about-paragraph">
+              I am currently studying in <strong>Plus One (Higher Secondary)</strong>. From an early stage, I discovered my deep enthusiasm for computers, software logic, and the web. I spend my free time exploring programming languages, writing algorithms, and building digital projects from scratch.
+            </p>
+            <p class="about-paragraph">
+              Rather than just learning syntax theoretically, I believe in <strong>learning by building</strong>. I enjoy creating practical websites, experimenting with different programming languages like Python, C, C++, Java, and JavaScript, and solving real problems step by step.
+            </p>
+            <p class="about-paragraph">
+              My ultimate career vision is to grow into a versatile, high-performing <strong>Full-Stack Web Developer</strong> who can design engaging frontend experiences and robust backend systems.
+            </p>
+
+            <div class="about-key-points">
+              <div class="about-point">
+                <i class="fas fa-check-circle about-point-icon"></i>
+                <span>Plus One / Higher Secondary Student</span>
+              </div>
+              <div class="about-point">
+                <i class="fas fa-check-circle about-point-icon"></i>
+                <span>Multi-Language Explorer</span>
+              </div>
+              <div class="about-point">
+                <i class="fas fa-check-circle about-point-icon"></i>
+                <span>Hands-on Project Builder</span>
+              </div>
+              <div class="about-point">
+                <i class="fas fa-check-circle about-point-icon"></i>
+                <span>Aspiring Full-Stack Developer</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Stats Cards -->
+          <div class="about-stats-container reveal-right">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper">
+                <i class="fas fa-user-graduate"></i>
+              </div>
+              <span class="stat-value">16 Yrs</span>
+              <span class="stat-title">Age & Student Life</span>
+              <p class="stat-desc">Currently in Plus One balancing academics with coding passion.</p>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon-wrapper">
+                <i class="fas fa-code"></i>
+              </div>
+              <span class="stat-value">Junior</span>
+              <span class="stat-title">Developer Status</span>
+              <p class="stat-desc">Actively practicing frontend and fundamental software engineering.</p>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon-wrapper">
+                <i class="fas fa-bullseye"></i>
+              </div>
+              <span class="stat-value">Full-Stack</span>
+              <span class="stat-title">Career Target</span>
+              <p class="stat-desc">Working toward mastering complete modern web development stacks.</p>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon-wrapper">
+                <i class="fas fa-lightbulb"></i>
+              </div>
+              <span class="stat-value">100%</span>
+              <span class="stat-title">Growth Mindset</span>
+              <p class="stat-desc">Constantly learning new concepts, tools, and best practices.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         WHAT I DO SECTION
+         ==================================================================== -->
+    <section class="section" id="what-i-do">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-tag">What I Do</span>
+          <h2 class="section-title">Core Areas of Focus & Practice</h2>
+          <p class="section-subtitle">Here are the domains and development activities I actively practice, study, and enjoy working on.</p>
+        </div>
+
+        <div class="what-i-do-grid" id="what-i-do-container">
+          <!-- Dynamically populated via js/data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SKILLS SECTION
+         ==================================================================== -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-tag">My Tech Stack</span>
+          <h2 class="section-title">Skills & Technologies</h2>
+          <p class="section-subtitle">
+            Technologies and tools I am actively learning, practicing, and working with. No exaggerated claims — just real, consistent progress.
+          </p>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="skills-controls reveal-up">
+          <button class="filter-btn skill-filter-btn active" data-category="all">All Skills</button>
+          <button class="filter-btn skill-filter-btn" data-category="languages">Programming Languages</button>
+          <button class="filter-btn skill-filter-btn" data-category="web">Web Development</button>
+          <button class="filter-btn skill-filter-btn" data-category="tools">Tools & Version Control</button>
+        </div>
+
+        <!-- Skills Grid Container -->
+        <div class="skills-grid" id="skills-container">
+          <!-- Dynamically populated via js/data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PROJECTS SECTION
+         ==================================================================== -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-tag">Portfolio Showcase</span>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-subtitle">
+            A collection of web apps, software scripts, and practical tools I have built and experimented with.
+          </p>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="projects-filter-bar reveal-up">
+          <button class="filter-btn project-filter-btn active" data-category="all">All Projects</button>
+          <button class="filter-btn project-filter-btn" data-category="web">Web Projects</button>
+          <button class="filter-btn project-filter-btn" data-category="javascript">JavaScript</button>
+          <button class="filter-btn project-filter-btn" data-category="python">Python</button>
+          <button class="filter-btn project-filter-btn" data-category="programming">Programming (C/C++/Java)</button>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="projects-grid" id="projects-container">
+          <!-- Dynamically populated via js/data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         DEVELOPER JOURNEY SECTION
+         ==================================================================== -->
+    <section class="section" id="journey">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-tag">Roadmap & Growth</span>
+          <h2 class="section-title">My Developer Journey</h2>
+          <p class="section-subtitle">
+            From writing my first lines of code to building web apps and charting my path toward becoming a Full-Stack Developer.
+          </p>
+        </div>
+
+        <div class="timeline-container" id="journey-container">
+          <!-- Dynamically populated via js/data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         GITHUB SECTION
+         ==================================================================== -->
+    <section class="section" id="github">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-tag">Open Source & Version Control</span>
+          <h2 class="section-title">GitHub Activity & Repositories</h2>
+          <p class="section-subtitle">
+            Tracking my code consistency, repository management, and hands-on learning progress.
+          </p>
+        </div>
+
+        <div class="github-wrapper reveal-scale">
+          <div class="glass-card github-main-card">
+            
+            <!-- GitHub Header Profile -->
+            <div class="github-profile-header">
+              <div class="github-avatar-group">
+                <div class="github-avatar">
+                  <i class="fab fa-github"></i>
+                </div>
+                <div class="github-user-info">
+                  <h3 class="github-name">Pranav</h3>
+                  <span class="github-handle">@Pranavps2009 • Plus One Student & Junior Developer</span>
+                </div>
+              </div>
+
+              <a href="https://github.com/Pranavps2009" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-github"></i> View GitHub Profile
+              </a>
+            </div>
+
+            <!-- GitHub Stats Grid -->
+            <div class="github-stats-grid">
+              <div class="github-stat-box">
+                <span class="github-stat-num gradient-text-cyan">10+</span>
+                <span class="github-stat-title">Technologies</span>
+              </div>
+              <div class="github-stat-box">
+                <span class="github-stat-num gradient-text-cyan">Active</span>
+                <span class="github-stat-title">Commit Streak</span>
+              </div>
+              <div class="github-stat-box">
+                <span class="github-stat-num gradient-text-cyan">Public</span>
+                <span class="github-stat-title">Project Repositories</span>
+              </div>
+              <div class="github-stat-box">
+                <span class="github-stat-num gradient-text-cyan">100%</span>
+                <span class="github-stat-title">Learning Dedication</span>
+              </div>
+            </div>
+
+            <!-- GitHub Contribution Heatmap Mockup -->
+            <div class="github-activity-area">
+              <div class="activity-header">
+                <span><strong>Learning & Code Activity</strong> (Annual Overview)</span>
+                <span style="font-size: 0.78rem; color: var(--text-muted);">Simulated activity preview</span>
+              </div>
+              <div class="activity-grid-wrapper">
+                <div class="activity-grid" id="github-activity-grid">
+                  <!-- Generated via js/main.js -->
+                </div>
+              </div>
+              <div style="display: flex; justify-content: flex-end; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--text-muted);">
+                <span>Less</span>
+                <span style="width: 10px; height: 10px; background: rgba(255,255,255,0.06); border-radius: 2px;"></span>
+                <span style="width: 10px; height: 10px; background: rgba(56,189,248,0.25); border-radius: 2px;"></span>
+                <span style="width: 10px; height: 10px; background: rgba(56,189,248,0.5); border-radius: 2px;"></span>
+                <span style="width: 10px; height: 10px; background: rgba(56,189,248,0.75); border-radius: 2px;"></span>
+                <span style="width: 10px; height: 10px; background: #38bdf8; border-radius: 2px;"></span>
+                <span>More</span>
+              </div>
+            </div>
+
+            <!-- GitHub Notice Footer -->
+            <div class="github-footer-action">
+              <span class="placeholder-notice">
+                <i class="fas fa-link"></i> Profile URL: <code>https://github.com/Pranavps2009</code>
+              </span>
+              <a href="https://github.com/Pranavps2009" class="btn btn-secondary btn-sm" target="_blank" rel="noopener noreferrer">
+                <i class="fas fa-external-link-alt"></i> Open GitHub
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CONTACT SECTION
+         ==================================================================== -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-tag">Get In Touch</span>
+          <h2 class="section-title">Let's Connect & Collaborate</h2>
+          <p class="section-subtitle">
+            Whether you want to discuss a project, share developer advice, or connect — feel free to reach out anytime!
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Left: Contact Details & Socials -->
+          <div class="glass-card contact-info-card reveal-left">
+            <h3 class="contact-info-title">Contact Information</h3>
+            <p class="contact-info-desc">
+              I am always eager to learn, receive feedback on my projects, and connect with fellow developers and mentors.
+            </p>
+
+            <div class="contact-links-list">
+              <!-- Phone -->
+              <a href="tel:6235789624" class="contact-link-item">
+                <div class="contact-link-icon">
+                  <i class="fas fa-phone-alt"></i>
+                </div>
+                <div class="contact-link-texts">
+                  <span class="contact-link-label">Phone (Click to Call)</span>
+                  <span class="contact-link-val">6235789624</span>
+                </div>
+              </a>
+
+              <!-- Email -->
+              <a href="mailto:pranavps62357@gmail.com" class="contact-link-item">
+                <div class="contact-link-icon">
+                  <i class="fas fa-envelope"></i>
+                </div>
+                <div class="contact-link-texts">
+                  <span class="contact-link-label">Email</span>
+                  <span class="contact-link-val">pranavps62357@gmail.com</span>
+                </div>
+              </a>
+
+              <!-- GitHub -->
+              <a href="https://github.com/Pranavps2009" class="contact-link-item" target="_blank" rel="noopener noreferrer">
+                <div class="contact-link-icon">
+                  <i class="fab fa-github"></i>
+                </div>
+                <div class="contact-link-texts">
+                  <span class="contact-link-label">GitHub</span>
+                  <span class="contact-link-val">github.com/Pranavps2009</span>
+                </div>
+              </a>
+
+              <!-- Instagram -->
+              <a href="https://www.instagram.com/_pranavuu__/" class="contact-link-item" target="_blank" rel="noopener noreferrer">
+                <div class="contact-link-icon">
+                  <i class="fab fa-instagram"></i>
+                </div>
+                <div class="contact-link-texts">
+                  <span class="contact-link-label">Instagram</span>
+                  <span class="contact-link-val">@_pranavuu__</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Contact Form -->
+          <div class="glass-card contact-form-card reveal-right">
+            <form class="contact-form" id="contact-form" novalidate>
+              <div class="form-group">
+                <label for="contact-name" class="form-label">Your Name</label>
+                <input type="text" id="contact-name" class="form-input" placeholder="e.g. Alex Johnson" required />
+              </div>
+
+              <div class="form-group">
+                <label for="contact-email" class="form-label">Your Email</label>
+                <input type="email" id="contact-email" class="form-input" placeholder="e.g. alex@example.com" required />
+              </div>
+
+              <div class="form-group">
+                <label for="contact-message" class="form-label">Your Message</label>
+                <textarea id="contact-message" class="form-textarea" placeholder="Write your message or inquiry here..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                <i class="fas fa-paper-plane"></i> Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       FOOTER
+       ==================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#home" class="nav-logo">
+            <span class="logo-bracket">&lt;</span>
+            <span class="logo-name">Pranav</span>
+            <span class="logo-bracket">/&gt;</span>
+          </a>
+          <p class="footer-bio">
+            Plus One student & Junior Web Developer aspiring to become a Full-Stack Developer. Learning by building every day.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <a href="#home" class="footer-link">Home</a>
+          <a href="#about" class="footer-link">About</a>
+          <a href="#skills" class="footer-link">Skills</a>
+          <a href="#projects" class="footer-link">Projects</a>
+          <a href="#journey" class="footer-link">Journey</a>
+          <a href="#github" class="footer-link">GitHub</a>
+          <a href="#contact" class="footer-link">Contact</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year">2026</span> Pranav. Built with clean HTML, CSS & JavaScript.</p>
+        <a href="#home" class="back-to-top-btn" id="back-to-top">
+          Back to Top <i class="fas fa-chevron-up"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Set dynamic current year in footer
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

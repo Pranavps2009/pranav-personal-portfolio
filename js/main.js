@@ -19,6 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initContactForm();
   initScrollReveal();
   initCopyButtons();
+  initHapticFeedback();
 });
 
 /* ====================================================================
@@ -75,8 +76,8 @@ function initParticleCanvas() {
         vx: (Math.random() - 0.5) * 0.45,
         vy: (Math.random() - 0.5) * 0.45,
         radius: Math.random() * 1.8 + 0.8,
-        alpha: Math.random() * 0.5 + 0.25,
-        color: Math.random() > 0.4 ? 'rgba(56, 189, 248, ' : 'rgba(129, 140, 248, '
+        alpha: Math.random() * 0.4 + 0.2,
+        color: 'rgba(56, 189, 248, '
       });
     }
   }
@@ -427,6 +428,7 @@ function initSkillFilters() {
   const buttons = document.querySelectorAll('.skill-filter-btn');
   buttons.forEach(btn => {
     btn.addEventListener('click', () => {
+      triggerHaptic(8);
       buttons.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       const category = btn.getAttribute('data-category');
@@ -439,6 +441,7 @@ function initProjectFilters() {
   const buttons = document.querySelectorAll('.project-filter-btn');
   buttons.forEach(btn => {
     btn.addEventListener('click', () => {
+      triggerHaptic(8);
       buttons.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       const category = btn.getAttribute('data-category');
@@ -675,6 +678,7 @@ function initCopyButtons() {
   const copyBtns = document.querySelectorAll('[data-copy]');
   copyBtns.forEach(btn => {
     btn.addEventListener('click', (e) => {
+      triggerHaptic(12);
       const textToCopy = btn.getAttribute('data-copy');
       if (textToCopy && !textToCopy.includes('[ADD')) {
         navigator.clipboard.writeText(textToCopy).then(() => {
@@ -683,4 +687,76 @@ function initCopyButtons() {
       }
     });
   });
+}
+
+/* ====================================================================
+   11. TACTILE & HAPTIC FEEDBACK ENGINE
+   Lightweight, discrete vibration on mobile taps for a premium tactile feel
+   ==================================================================== */
+function triggerHaptic(duration = 10) {
+  try {
+    if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
+      navigator.vibrate(duration);
+    }
+  } catch (err) {
+    // Fail silently if vibration is denied or unsupported
+  }
+}
+
+function initHapticFeedback() {
+  const interactiveSelectors = [
+    '.btn',
+    '.nav-link',
+    '.mobile-nav-link',
+    '.filter-btn',
+    '.code-copy-action',
+    '#hamburger-btn',
+    '.drawer-overlay',
+    '.back-to-top-btn',
+    '.mini-social-link',
+    '.profile-social-btn',
+    '.social-link',
+    '.timeline-node',
+    '.form-submit-btn'
+  ];
+
+  interactiveSelectors.forEach(selector => {
+    document.querySelectorAll(selector).forEach(el => {
+      el.addEventListener('click', () => {
+        triggerHaptic(10);
+      }, { passive: true });
+    });
+  });
+
+  // Hero IDE code snippet copy button
+  const heroCopyBtn = document.getElementById('hero-code-copy-btn');
+  if (heroCopyBtn) {
+    heroCopyBtn.addEventListener('click', () => {
+      const codeSnippet = `const developer = {
+  name: "Pranav",
+  age: 16,
+  education: "Plus One (Higher Secondary)",
+  role: "Junior Web Developer",
+  goal: "Full-Stack Web Developer",
+  languages: ["JS", "Python", "C/C++", "Java"],
+  status: "Learning & Building Daily"
+};`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(codeSnippet).then(() => {
+          triggerHaptic(15);
+          const tooltip = document.getElementById('hero-copy-tooltip');
+          const icon = document.getElementById('hero-copy-icon');
+          if (tooltip) tooltip.textContent = 'Copied!';
+          if (icon) icon.className = 'fas fa-check';
+          showToast('Developer snippet copied to clipboard!', 'success');
+          setTimeout(() => {
+            if (tooltip) tooltip.textContent = 'Copy';
+            if (icon) icon.className = 'far fa-copy';
+          }, 2000);
+        }).catch(() => {
+          triggerHaptic(10);
+        });
+      }
+    });
+  }
 }

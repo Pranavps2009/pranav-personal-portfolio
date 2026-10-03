@@ -74,13 +74,13 @@
 .delay-700 { transition-delay: 700ms; }
 .delay-800 { transition-delay: 800ms; }
 
-/* Subtle Glow Pulsing */
+/* Subtle Single-Accent Glow Pulsing */
 @keyframes neonPulse {
   0%, 100% {
-    box-shadow: 0 0 15px rgba(56, 189, 248, 0.25), 0 0 30px rgba(56, 189, 248, 0.1);
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.2), 0 0 30px rgba(56, 189, 248, 0.08);
   }
   50% {
-    box-shadow: 0 0 30px rgba(56, 189, 248, 0.5), 0 0 60px rgba(129, 140, 248, 0.3);
+    box-shadow: 0 0 25px rgba(56, 189, 248, 0.35), 0 0 45px rgba(56, 189, 248, 0.15);
   }
 }
 
@@ -110,13 +110,13 @@
 /* Floating Elements */
 @keyframes softFloat {
   0% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-10px) rotate(1.5deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
   100% { transform: translateY(0px) rotate(0deg); }
 }
 
 @keyframes softFloatOpposite {
   0% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(10px) rotate(-1.5deg); }
+  50% { transform: translateY(8px) rotate(-1deg); }
   100% { transform: translateY(0px) rotate(0deg); }
 }
 
@@ -135,7 +135,7 @@
 }
 
 .shimmer-text {
-  background: linear-gradient(90deg, #38bdf8 0%, #ffffff 50%, #818cf8 100%);
+  background: linear-gradient(90deg, #38bdf8 0%, #ffffff 50%, #0284c7 100%);
   background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;

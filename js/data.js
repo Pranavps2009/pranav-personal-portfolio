@@ -112,7 +112,7 @@ const PORTFOLIO_DATA = {
       icon: "c",
       level: "Foundational & Academic",
       description: "Core programming principles, memory concepts, and structured syntax.",
-      color: "#94a3b8"
+      color: "#38bdf8"
     },
     {
       name: "C++",
@@ -120,7 +120,7 @@ const PORTFOLIO_DATA = {
       icon: "cpp",
       level: "Practicing",
       description: "Object-oriented programming concepts, problem solving, and standard logic.",
-      color: "#60a5fa"
+      color: "#38bdf8"
     },
     {
       name: "Java",
@@ -128,7 +128,7 @@ const PORTFOLIO_DATA = {
       icon: "java",
       level: "Learning",
       description: "OOP architecture, classes, methods, and application fundamentals.",
-      color: "#fb923c"
+      color: "#38bdf8"
     },
     {
       name: "JavaScript",
@@ -136,7 +136,7 @@ const PORTFOLIO_DATA = {
       icon: "javascript",
       level: "Actively Building",
       description: "DOM manipulation, asynchronous code, ES6+ features, and interactive UI logic.",
-      color: "#facc15"
+      color: "#38bdf8"
     },
     {
       name: "HTML5",
@@ -144,7 +144,7 @@ const PORTFOLIO_DATA = {
       icon: "html",
       level: "Strong Foundation",
       description: "Semantic web structure, accessibility, modern forms, and layout hierarchy.",
-      color: "#f97316"
+      color: "#38bdf8"
     },
     {
       name: "CSS3",
@@ -160,7 +160,7 @@ const PORTFOLIO_DATA = {
       icon: "git",
       level: "Learning & Using",
       description: "Version control, commit history, branching basics, and repository management.",
-      color: "#f87171"
+      color: "#38bdf8"
     },
     {
       name: "GitHub",
@@ -168,7 +168,7 @@ const PORTFOLIO_DATA = {
       icon: "github",
       level: "Active Usage",
       description: "Project hosting, repository tracking, code sharing, and open-source exploration.",
-      color: "#e2e8f0"
+      color: "#38bdf8"
     },
     {
       name: "Web Development",
@@ -176,7 +176,7 @@ const PORTFOLIO_DATA = {
       icon: "globe",
       level: "Continuous Practice",
       description: "End-to-end site creation, cross-browser compatibility, and mobile responsiveness.",
-      color: "#a855f7"
+      color: "#38bdf8"
     }
   ],
 
